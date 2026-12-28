@@ -36,7 +36,10 @@ patch:
 
   # load luna_pinyin dict
   translator/dictionary: luna_pinyin.extended
-  speller/algebra/@before 0: xform/^([a-z])$/$1_/
+
+  # Keep Flypy's aa, ee and oo, and allow single vowels at syllable boundaries.
+  speller/algebra/@before 0: xform/^([b-df-np-z])$/$1_/
+  speller/algebra/@next: derive/^([aeo])\1$/$1/
 
   # enable a custom phrase dictionary
   engine/translators/@before 1: table_translator@custom_phrase
